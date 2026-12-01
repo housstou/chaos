@@ -1,5 +1,4 @@
 src/data/artefacts/
-checkpoints/
 __pycache__/
 .venv/
 .mypy_cache/

@@ -24,6 +24,17 @@ python -m src.figures              # figures seules (après run_experiments)
 
 Remarque : le code de données est dans `src/data/` (et non `data/` comme dans le cahier des charges) ; les commandes sont donc `python -m src.data.*`.
 
+## Notebook de synthèse
+
+`notebook.ipynb` résume le projet et compare les modèles en important le code de `src/` (aucune réimplémentation) : données, tokenizer, vérifications en direct (causalité, oracle), évaluation des 9 modèles et des références, figures, hypothèses. Il est livré exécuté. Pour le relancer (≈ 1 min 30 avec les checkpoints fournis) :
+
+```
+pip install jupyter
+jupyter notebook notebook.ipynb
+```
+
+Mettre `ENTRAINER = True` dans la première cellule pour réentraîner les 9 modèles (≈ 15 min sur CPU).
+
 ## Structure
 
 ```
@@ -34,7 +45,8 @@ src/evaluate.py    RMSE à un pas, boucle fermée, horizon
 src/run_experiments.py, src/figures.py
 tests/test_model.py
 results/           metrics.csv, summary.csv, logs/, figures/, hypotheses.md
-checkpoints/       {modele}_L32_seed{seed}.pt
+checkpoints/       {modele}_L32_seed{seed}.pt (versionnés, ≈ 30 Ko chacun)
+notebook.ipynb     synthèse exécutable
 ```
 
 ## Résultats
