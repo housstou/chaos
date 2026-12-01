@@ -1,0 +1,111 @@
+{
+ "modele": "mlp",
+ "seed": 0,
+ "longueur": 32,
+ "n_parametres": 6803,
+ "meilleure_perte_val": 6.734518566291728e-05,
+ "meilleure_iteration": 5000,
+ "duree_s": 26.591216325759888,
+ "historique": [
+  {
+   "iteration": 250,
+   "perte_train": 0.2673881036275998,
+   "perte_val": 0.007113708302096709
+  },
+  {
+   "iteration": 500,
+   "perte_train": 0.003292265670839697,
+   "perte_val": 0.0020214084152285245
+  },
+  {
+   "iteration": 750,
+   "perte_train": 0.0013822393110021949,
+   "perte_val": 0.0012348740104242452
+  },
+  {
+   "iteration": 1000,
+   "perte_train": 0.0008956189183518291,
+   "perte_val": 0.001112318959408822
+  },
+  {
+   "iteration": 1250,
+   "perte_train": 0.0007421373256947845,
+   "perte_val": 0.0007021421122502673
+  },
+  {
+   "iteration": 1500,
+   "perte_train": 0.0005505538473953493,
+   "perte_val": 0.0008949305538999909
+  },
+  {
+   "iteration": 1750,
+   "perte_train": 0.00042336287436774,
+   "perte_val": 0.00024328663680732817
+  },
+  {
+   "iteration": 2000,
+   "perte_train": 0.00034087974845897404,
+   "perte_val": 0.0003309231416259303
+  },
+  {
+   "iteration": 2250,
+   "perte_train": 0.0003040364046173636,
+   "perte_val": 0.0003407705848831863
+  },
+  {
+   "iteration": 2500,
+   "perte_train": 0.0002578543918498326,
+   "perte_val": 0.00021819242038359136
+  },
+  {
+   "iteration": 2750,
+   "perte_train": 0.00019100905884988605,
+   "perte_val": 0.00017205085806789862
+  },
+  {
+   "iteration": 3000,
+   "perte_train": 0.00020919667277485133,
+   "perte_val": 0.00019841501922324156
+  },
+  {
+   "iteration": 3250,
+   "perte_train": 0.00015366918452491517,
+   "perte_val": 0.00014831194094385602
+  },
+  {
+   "iteration": 3500,
+   "perte_train": 0.0001331642521545291,
+   "perte_val": 0.00011439572304051187
+  },
+  {
+   "iteration": 3750,
+   "perte_train": 0.00010835919722740072,
+   "perte_val": 0.00010076187926864037
+  },
+  {
+   "iteration": 4000,
+   "perte_train": 9.797306389373261e-05,
+   "perte_val": 9.663599611604181e-05
+  },
+  {
+   "iteration": 4250,
+   "perte_train": 8.958405628072796e-05,
+   "perte_val": 7.773602669153156e-05
+  },
+  {
+   "iteration": 4500,
+   "perte_train": 8.39579144740128e-05,
+   "perte_val": 7.51992128230547e-05
+  },
+  {
+   "iteration": 4750,
+   "perte_train": 6.650157159310765e-05,
+   "perte_val": 8.50124167202111e-05
+  },
+  {
+   "iteration": 5000,
+   "perte_train": 6.47703084468958e-05,
+   "perte_val": 6.734518566291728e-05
+  }
+ ]
+}
