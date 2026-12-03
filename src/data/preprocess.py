@@ -1,4 +1,4 @@
-"""Normalise les données brutes et les vérifie.  Usage : python -m src.data.preprocess"""
+"""Normalise les données brutes et les vérifie.  """
 import numpy as np
 
 from .generate import DOSSIER, FICHIER_BRUT

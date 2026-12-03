@@ -1,7 +1,7 @@
 """Tokenizer continu : un token = l'état complet (normalisé) à un instant.
-
+( Inspire de Wu et al. (2020), Deep Transformer Models for Time Series Forecasting )
 Chaîne : (B, L, n_vars) -> Linear(n_vars, d_model) -> + position apprise -> (B, L, d_model).
-Aucune quantification, aucun arrondi : la précision des états est conservée.
+Aucune quantification, aucun arrondi : la précision des états est conservée (Lotentz est sensible).
 """
 import torch
 import torch.nn as nn

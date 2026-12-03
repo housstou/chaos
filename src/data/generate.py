@@ -1,4 +1,4 @@
-"""Génère les quatre ensembles bruts.  Usage : python -m src.data.generate"""
+"""Génère les quatre ensembles bruts. """
 from pathlib import Path
 
 import numpy as np

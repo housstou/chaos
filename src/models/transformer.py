@@ -1,21 +1,8 @@
-"""Transformer causal pour la dynamique de Lorenz-63.
+"""Transformer pour la dynamique de Lorenz-63.
 
-Composants repris de nanoGPT (Andrej Karpathy, licence MIT, commit 3adf61e,
-https://github.com/karpathy/nanoGPT, fichier model.py) : LayerNorm,
+Composants repris de nanoGPT : https://github.com/karpathy/nanoGPT, fichier model.py) : LayerNorm,
 CausalSelfAttention, MLP, Block, et la logique d'initialisation (_init_weights,
-initialisation réduite des c_proj).
-
-Changements par rapport à nanoGPT :
-- l'embedding de mots `wte` et les positions `wpe` sont remplacés par
-  TokenizerVecteur (Linear 3 -> 16 + positions apprises) ;
-- la tête `lm_head` vers le vocabulaire est remplacée par Linear(16, 3) sans
-  partage de poids avec l'entrée ;
-- forward renvoie la prédiction d'incrément normalisé à chaque position (pas de
-  perte calculée dans le modèle, la perte MSE est dans train.py) ;
-- pas de génération par échantillonnage (la boucle fermée est dans evaluate.py) ;
-- attention : `flash=False` force le calcul manuel (utile pour les cartes
-  d'attention) ; la version rapide est appelée avec is_causal=True.
-"""
+initialisation réduite des c_proj) et adapte a notre probleme """
 import math
 from dataclasses import dataclass
 
