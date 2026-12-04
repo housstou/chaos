@@ -1,14 +1,14 @@
-"""Tests des modèles et de l'évaluation.  Usage : python -m pytest tests -q"""
+"""Tests des modèles et de l'évaluation """
 import numpy as np
 import pytest
 import torch
 import torch.nn as nn
 
-from src.data.normalize import denormaliser_etats, etat_suivant
+from src.data.normalize import etat_suivant
 from src.evaluate import (boucle_fermee, charger_donnees, erreur_normalisee,
                           evaluer_modele, horizon, rmse_un_pas)
 from src.models import n_parametres
-from src.models.baselines import ARLineaire, LSTMDynamique, MLPFenetre, Persistance
+from src.models.baselines import ARLineaire, LSTMDynamique
 from src.models.tokenizer import TokenizerVecteur
 from src.models.transformer import Config, TransformerDynamique
 
@@ -110,28 +110,27 @@ def test_transformer_pas_de_nan():
 # ---------- Références ----------
 
 def test_parametres_references(donnees):
-    assert n_parametres(MLPFenetre()) == 6803
     assert n_parametres(LSTMDynamique()) == 6984
-    assert n_parametres(Persistance(donnees["st"])) == 0
     assert n_parametres(ARLineaire.ajuster(donnees["z_train"], donnees["y_train"])) == 12
 
 
 def test_formes_references(donnees):
     X = torch.randn(8, 32, 3)
-    assert MLPFenetre()(X).shape == (8, 3)
     assert LSTMDynamique()(X).shape == (8, 32, 3)
-    for m in (MLPFenetre(), LSTMDynamique(), Persistance(donnees["st"]),
-              ARLineaire.ajuster(donnees["z_train"], donnees["y_train"])):
+    ar = ARLineaire.ajuster(donnees["z_train"], donnees["y_train"])
+    assert ar(X).shape == (8, 32, 3)
+    for m in (LSTMDynamique(), ar):
         assert m.predire_dernier(X).shape == (8, 3)
 
 
-def test_persistance_exacte(donnees):
-    st = donnees["st"]
-    z = donnees["z_test"][:4, :32].astype(np.float64)
-    y_hat = Persistance(st).predire_dernier(torch.as_tensor(z, dtype=torch.float32)).double().numpy()
-    x_next = denormaliser_etats(etat_suivant(z[:, -1], y_hat, st), st)
-    x_last = denormaliser_etats(z[:, -1], st)
-    assert np.allclose(x_next, x_last, atol=1e-4)
+def test_ar_lineaire_exact():
+    """Sur des données exactement linéaires, les moindres carrés retrouvent A et b."""
+    rng = np.random.default_rng(0)
+    A, b = rng.normal(size=(3, 3)), rng.normal(size=3)
+    z = rng.normal(size=(4, 33, 3))
+    y = z[:, :-1] @ A.T + b
+    ar = ARLineaire.ajuster(z, y)
+    assert np.allclose(ar.A.numpy(), A, atol=1e-5) and np.allclose(ar.b.numpy(), b, atol=1e-5)
 
 
 def test_decalage_entree_cible(donnees):
@@ -171,8 +170,8 @@ def test_horizon_vectorise():
     assert horizon(e).tolist() == [2, 3, 1]
 
 
-def test_persistance_evaluation(donnees):
-    r = evaluer_modele(Persistance(donnees["st"]), donnees)
+def test_ar_lineaire_evaluation(donnees):
+    r = evaluer_modele(ARLineaire.ajuster(donnees["z_train"], donnees["y_train"]), donnees)
     assert r["rmse_moyenne"] > 0 and np.isfinite(r["rmse_moyenne"])
     assert r["horizon_pas"] < 1168
     assert np.isfinite(r["e"]).all() and r["e"].shape == (100, 1168)

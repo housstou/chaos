@@ -1,4 +1,4 @@
-"""Figures du rapport.  Usage : python -m src.figures (après run_experiments)."""
+"""Figures du rapport"""
 import json
 
 import matplotlib
@@ -14,10 +14,8 @@ from .train import RACINE, charger
 DOSSIER = RACINE / "results"
 FIG = DOSSIER / "figures"
 # Couleur fixe par modèle (ordre catégoriel stable, jamais recyclé).
-COULEURS = {"transformer": "#257de0", "mlp": "#f47230", "lstm": "#00b894",
-            "persistance": "#f2a600", "ar_lineaire": "#ee7fac"}
-NOMS = {"transformer": "Transformer", "mlp": "MLP", "lstm": "LSTM",
-        "persistance": "Persistance", "ar_lineaire": "AR linéaire"}
+COULEURS = {"transformer": "#257de0", "lstm": "#00b894", "ar_lineaire": "#ee7fac"}
+NOMS = {"transformer": "Transformer", "lstm": "LSTM", "ar_lineaire": "AR linéaire"}
 VRAI = "#191919"
 N_LONG = 10_000
 
@@ -28,7 +26,7 @@ plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False,
 
 def fig_pertes():
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
-    for nom in ("transformer", "mlp", "lstm"):
+    for nom in ("transformer", "lstm"):
         h = json.load(open(DOSSIER / "logs" / f"{nom}_L32_seed0.json", encoding="utf-8"))["historique"]
         it = [r["iteration"] for r in h]
         axes[0].plot(it, [r["perte_train"] for r in h], color=COULEURS[nom], label=NOMS[nom])
@@ -39,7 +37,7 @@ def fig_pertes():
         ax.set_title(titre)
     axes[0].set_ylabel("perte MSE (incréments normalisés)")
     axes[1].legend(frameon=False)
-    fig.suptitle("Pertes, graine 0 (MLP : dernière position ; autres : toutes les positions)")
+    fig.suptitle("Pertes, graine 0 (toutes les positions)")
     fig.tight_layout()
     fig.savefig(FIG / "01_pertes.png", dpi=150)
     plt.close(fig)
@@ -115,7 +113,7 @@ def fig_attracteur(d, modele):
 def fig_tableau():
     r = pd.read_csv(DOSSIER / "summary.csv", index_col=0)
     lignes = []
-    for nom in ("persistance", "ar_lineaire", "mlp", "lstm", "transformer"):
+    for nom in ("ar_lineaire", "lstm", "transformer"):
         s = r.loc[nom]
         pm = lambda c, f: (f"{s[c + '_mean']:{f}}" if np.isnan(s[c + "_std"])
                            else f"{s[c + '_mean']:{f}} ± {s[c + '_std']:{f}}")
@@ -140,7 +138,7 @@ def fig_tableau():
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     d = charger_donnees()
-    modeles = {nom: charger(nom, 0) for nom in ("transformer", "mlp", "lstm")}
+    modeles = {nom: charger(nom, 0) for nom in ("transformer", "lstm")}
     fig_pertes()
     fig_trajectoires(d, modeles)
     fig_erreur(d["st"]["dt"])

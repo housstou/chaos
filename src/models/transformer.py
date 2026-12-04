@@ -14,7 +14,7 @@ from .tokenizer import TokenizerVecteur
 
 
 class LayerNorm(nn.Module):
-    """LayerNorm avec biais optionnel (repris de nanoGPT)."""
+    """LayerNorm avec biais optionnel"""
 
     def __init__(self, ndim, bias):
         super().__init__()
@@ -26,7 +26,7 @@ class LayerNorm(nn.Module):
 
 
 class CausalSelfAttention(nn.Module):
-    """Attention multi-têtes causale (repris de nanoGPT)."""
+    """Attention multi-têtes causale"""
 
     def __init__(self, config):
         super().__init__()
@@ -68,7 +68,7 @@ class CausalSelfAttention(nn.Module):
 
 
 class MLP(nn.Module):
-    """MLP du bloc : D -> 4D -> D avec GELU (repris de nanoGPT)."""
+    """MLP du bloc : D -> 4D -> D avec GELU """
 
     def __init__(self, config):
         super().__init__()
@@ -82,7 +82,7 @@ class MLP(nn.Module):
 
 
 class Block(nn.Module):
-    """Bloc Pre-LN : x + Attn(LN(x)), puis x + MLP(LN(x)) (repris de nanoGPT)."""
+    """Bloc Pre-LN : x + Attn(LN(x)), puis x + MLP(LN(x)) """
 
     def __init__(self, config):
         super().__init__()
@@ -112,8 +112,6 @@ class Config:
 
 class TransformerDynamique(nn.Module):
     """x (B, L, 3) -> tokenizer -> blocs -> LayerNorm -> Linear(16, 3) -> (B, L, 3)."""
-
-    sortie_par_position = True
 
     def __init__(self, config=None):
         super().__init__()

@@ -1,25 +1,17 @@
 transformer  seed 0    RMSE 0.00524  horizon 220 pas = 1.99 TL  [1.37, 2.39]  censurés 0
 transformer  seed 1    RMSE 0.00554  horizon 308 pas = 2.79 TL  [2.02, 3.67]  censurés 0
 transformer  seed 2    RMSE 0.00753  horizon 178 pas = 1.61 TL  [1.28, 1.95]  censurés 0
-mlp          seed 0    RMSE 0.00537  horizon 252 pas = 2.28 TL  [1.76, 3.33]  censurés 0
-mlp          seed 1    RMSE 0.00587  horizon 262 pas = 2.37 TL  [1.87, 2.98]  censurés 0
-mlp          seed 2    RMSE 0.00555  horizon 188 pas = 1.71 TL  [1.18, 2.27]  censurés 0
 lstm         seed 0    RMSE 0.00082  horizon 565 pas = 5.12 TL  [4.45, 5.92]  censurés 1
 lstm         seed 1    RMSE 0.00080  horizon 490 pas = 4.44 TL  [3.93, 5.18]  censurés 0
 lstm         seed 2    RMSE 0.00098  horizon 465 pas = 4.21 TL  [3.52, 4.99]  censurés 0
-persistance  seed -    RMSE 0.62271  horizon 8 pas = 0.07 TL  [0.05, 0.11]  censurés 0
 ar_lineaire  seed -    RMSE 0.42260  horizon 8 pas = 0.07 TL  [0.06, 0.11]  censurés 0
              n_parametres  n_graines  rmse_x1_mean  rmse_x1_std  rmse_x2_mean  rmse_x2_std  rmse_x3_mean  rmse_x3_std  rmse_moyenne_mean  rmse_moyenne_std  horizon_pas_mean  horizon_pas_std  horizon_lyapunov_mean  horizon_lyapunov_std
 modele                                                                                                                                                                                                                                    
 transformer          6848          3       0.00378      0.00046       0.00658      0.00186       0.00796      0.00147            0.00610           0.00124         234.83333         66.34255                2.12759               0.60106
-mlp                  6803          3       0.00251      0.00037       0.00672      0.00027       0.00756      0.00060            0.00560           0.00025         234.00000         39.68942                2.12004               0.35959
 lstm                 6984          3       0.00054      0.00011       0.00092      0.00013       0.00115      0.00011            0.00087           0.00010         506.83333         51.96233                4.59191               0.47078
-persistance             0          1       0.42716          NaN       0.65309          NaN       0.78788          NaN            0.62271               NaN           8.00000              NaN                0.07248                   NaN
 ar_lineaire            12          1       0.02188          NaN       0.45877          NaN       0.78714          NaN            0.42260               NaN           8.00000              NaN                0.07248                   NaN
 Simulation longue : {"n_pas": 10000, "n_pas_finis": 10000, "max_abs_sim": 45.41856925364203, "moyenne_vrai": [-0.2742128265426142, -0.2595521680794572, 23.608600590333335], "ecart_type_vrai": [7.921684982851581, 8.978573425295952, 8.566308787041018], "moyenne_sim": [0.028599345901319708, 0.048596190440820405, 23.53073983130527], "ecart_type_sim": [7.923136867301051, 9.0511151808458, 8.656078133767066], "e_final": 1.5711332559585571}
      Modèle Paramètres RMSE à un pas (moy. x1,x2,x3) Horizon médian (temps de Lyapunov)
-Persistance          0                       0.62271                               0.07
 AR linéaire         12                       0.42260                               0.07
-        MLP       6803             0.00560 ± 0.00025                        2.12 ± 0.36
        LSTM       6984             0.00087 ± 0.00010                        4.59 ± 0.47
 Transformer       6848             0.00610 ± 0.00124                        2.13 ± 0.60

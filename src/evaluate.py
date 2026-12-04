@@ -1,6 +1,4 @@
 """Évaluation : RMSE à un pas, boucle fermée, horizon de prévision.
-
-Usage : python -m src.evaluate   (évalue persistance, AR et les checkpoints présents)
 """
 import numpy as np
 import torch
@@ -104,10 +102,8 @@ def evaluer_modele(modele, donnees=None, longueur=LONGUEUR):
 
 
 if __name__ == "__main__":
-    from .models.baselines import ARLineaire, Persistance
+    from .models.baselines import ARLineaire
     d = charger_donnees()
-    for nom, m in [("persistance", Persistance(d["st"])),
-                   ("ar_lineaire", ARLineaire.ajuster(d["z_train"], d["y_train"]))]:
-        r = evaluer_modele(m, d)
-        print(f"{nom:12s} RMSE {r['rmse_moyenne']:.4f}  horizon {r['horizon_pas']:.0f} pas "
-              f"({r['horizon_lyapunov']:.2f} TL)")
+    r = evaluer_modele(ARLineaire.ajuster(d["z_train"], d["y_train"]), d)
+    print(f"ar_lineaire  RMSE {r['rmse_moyenne']:.4f}  horizon {r['horizon_pas']:.0f} pas "
+          f"({r['horizon_lyapunov']:.2f} TL)")

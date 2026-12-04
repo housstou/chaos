@@ -1,6 +1,6 @@
 """Plan d'expériences complet.  Usage : python -m src.run_experiments [--sans-entrainement]
 
-{Transformer, MLP, LSTM} x graines {0, 1, 2} + persistance et AR linéaire.
+{Transformer, LSTM} x graines {0, 1, 2} + AR linéaire.
 Écrit results/metrics.csv, results/summary.csv, puis les figures.
 """
 import argparse
@@ -10,10 +10,10 @@ import pandas as pd
 
 from .evaluate import charger_donnees, evaluer_modele
 from .models import n_parametres
-from .models.baselines import ARLineaire, Persistance
+from .models.baselines import ARLineaire
 from .train import RACINE, charger, chemin_checkpoint, entrainer
 
-MODELES = ("transformer", "mlp", "lstm")
+MODELES = ("transformer", "lstm")
 GRAINES = (0, 1, 2)
 COLONNES = ["modele", "seed", "n_parametres", "rmse_x1", "rmse_x2", "rmse_x3", "rmse_moyenne",
             "horizon_pas", "horizon_lyapunov", "q25", "q75"]
@@ -40,11 +40,10 @@ def main(entrainement=True):
             l, e = ligne(nom, seed, charger(nom, seed), donnees)
             lignes.append(l)
             erreurs[f"{nom}_seed{seed}"] = e
-    for nom, m in [("persistance", Persistance(donnees["st"])),
-                   ("ar_lineaire", ARLineaire.ajuster(donnees["z_train"], donnees["y_train"]))]:
-        l, e = ligne(nom, "-", m, donnees)
-        lignes.append(l)
-        erreurs[nom] = e
+    ar = ARLineaire.ajuster(donnees["z_train"], donnees["y_train"])
+    l, e = ligne("ar_lineaire", "-", ar, donnees)
+    lignes.append(l)
+    erreurs["ar_lineaire"] = e
 
     metrics = pd.DataFrame(lignes)[COLONNES]
     DOSSIER.mkdir(exist_ok=True)
@@ -58,7 +57,7 @@ def main(entrainement=True):
     resume.insert(0, "n_parametres", groupes["n_parametres"].first())
     resume.insert(1, "n_graines", groupes.size())
     resume.to_csv(DOSSIER / "summary.csv")
-    assert len(metrics) == 11 and not metrics.isna().any().any(), "metrics.csv incomplet"
+    assert len(metrics) == 7 and not metrics.isna().any().any(), "metrics.csv incomplet"
     print(resume.round(5).to_string())
 
     from .figures import main as figures
