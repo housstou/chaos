@@ -37,7 +37,7 @@ Pour réentraîner les modèles , mettre `ENTRAINER = True` dans la première ce
  
 ```
 src/data/       simulation, normalisation, fenêtres et dataloaders
-src/models/     tokenizer, Transformer (adapté de nanoGPT), LSTM et AR linéaire
+src/models/     tokenizer, Transformer (inspiré de nanoGPT), LSTM et AR linéaire
 src/train.py    boucle d'entraînement
 src/evaluate.py RMSE à un pas, boucle fermée, horizon de prévision
 tests/          tests des modèles et de l'évaluation

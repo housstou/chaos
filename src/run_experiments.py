@@ -1,7 +1,5 @@
-"""Plan d'expériences complet.  Usage : python -m src.run_experiments [--sans-entrainement]
-
+"""Plan d'expériences complet. 
 {Transformer, LSTM} x graines {0, 1, 2} + AR linéaire.
-Écrit results/metrics.csv, results/summary.csv, puis les figures.
 """
 import argparse
 
