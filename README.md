@@ -41,7 +41,7 @@ src/models/     tokenizer, Transformer (adapté de nanoGPT), LSTM et AR linéair
 src/train.py    boucle d'entraînement
 src/evaluate.py RMSE à un pas, boucle fermée, horizon de prévision
 tests/          tests des modèles et de l'évaluation
-results/        métriques, figures et hypothèses
+results/        métriques et figures
 checkpoints/    modèles entraînés
 ```
  
@@ -52,4 +52,4 @@ checkpoints/    modèles entraînés
 3. Deep Transformer Models for
   Time Series Forecasting: The Influenza Prevalence Case  https://arxiv.org/abs/2001.08317  
 4. Decision Transformer: Reinforcement Learning
-  via Sequence Modeling: https://arxiv.org/abs/2001.08317
+  via Sequence Modeling: https://arxiv.org/abs/2106.01345
